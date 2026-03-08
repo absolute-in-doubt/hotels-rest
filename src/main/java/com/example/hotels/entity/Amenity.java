@@ -1,5 +1,7 @@
 package com.example.hotels.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonValue;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -22,13 +24,10 @@ public class Amenity {
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "amenity_sequence")
     @Column(name="id")
     private Long id;
+    @JsonValue
     private String name;
 
-    @ManyToMany
-    @JoinTable(
-            name = "hotels_amenities",
-            joinColumns = @JoinColumn(name = "amenity_id"),
-            inverseJoinColumns = @JoinColumn(name = "hotel_id")
-    )
-    private List<Hotel> hotels;
+    @Version
+    @Column(name="version")
+    private int version;
 }

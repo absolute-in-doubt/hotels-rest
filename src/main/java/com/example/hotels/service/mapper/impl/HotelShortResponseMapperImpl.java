@@ -28,7 +28,7 @@ public class HotelShortResponseMapperImpl implements HotelShortResponseMapper {
                 .name(hotel.getName())
                 .description(hotel.getDescription())
                 .address(addrString)
-                .phone(hotel.getContact().getPhone())
+                .phone(hotel.getContacts().getPhone())
                 .build();
     }
 }

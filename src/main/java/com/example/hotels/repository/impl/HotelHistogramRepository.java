@@ -2,6 +2,7 @@ package com.example.hotels.repository.impl;
 
 import com.example.hotels.entity.Hotel;
 import com.example.hotels.enums.HistogramParameter;
+import com.example.hotels.repository.HotelsHistogramRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -14,7 +15,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Repository
-public class HotelHistogramRepository {
+public class HotelHistogramRepository implements HotelsHistogramRepository {
 
     @PersistenceContext
     private EntityManager em;

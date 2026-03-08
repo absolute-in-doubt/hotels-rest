@@ -1,7 +1,9 @@
 package com.example.hotels.entity;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.persistence.*;
 import lombok.*;
+
 
 import java.util.List;
 
@@ -12,6 +14,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@ToString
 public class Hotel {
     @Id
     @SequenceGenerator(
@@ -23,9 +26,10 @@ public class Hotel {
     private Long id;
     private String name;
     private String description;
+    private String brand;
 
     @Embedded
-    private Contact contact;
+    private Contact contacts;
 
     @Embedded
     private Address address;
@@ -33,6 +37,16 @@ public class Hotel {
     @Embedded
     private ArrivalTime arrivalTime;
 
-    @ManyToMany(mappedBy = "hotels")
+    @ManyToMany
+    @JoinTable(
+            name = "hotels_amenities",
+            joinColumns = @JoinColumn(name = "amenity_id"),
+            inverseJoinColumns = @JoinColumn(name = "hotel_id")
+    )
+    @ToString.Exclude
     private List<Amenity> amenities;
+
+    @Version
+    @Column(name="version")
+    private int version;
 }

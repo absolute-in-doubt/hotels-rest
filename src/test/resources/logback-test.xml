@@ -10,11 +10,11 @@
         </encoder>
     </appender>
 
-    <logger name="com.example.fitness.tracker" level="TRACE" additivity="false">
+    <logger name="com.example.hotels" level="TRACE" additivity="false">
         <appender-ref ref="CONSOLE"/>
     </logger>
 
-    <logger name="com.example.fitness.tracker.service.impl.AuthServiceImpl" level="TRACE" additivity="false">
+    <logger name="com.example.hotels.service.impl.AuthServiceImpl" level="TRACE" additivity="false">
         <appender-ref ref="CONSOLE"/>
     </logger>
 
@@ -22,7 +22,7 @@
     <logger name="org.springframework.boot.context.properties" level="TRACE"/>
     <logger name="org.springframework.security" level="DEBUG"/>
 
-    <logger name="com.example.fitness.tracker.service" level="TRACE" additivity="false">
+    <logger name="com.example.hotels.service" level="TRACE" additivity="false">
         <appender-ref ref="CONSOLE"/>
     </logger>
 
