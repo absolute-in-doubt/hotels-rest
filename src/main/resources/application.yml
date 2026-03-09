@@ -11,7 +11,11 @@ spring:
         connection:
           isolation: READ_COMMITTED
         dialect: org.hibernate.dialect.PostgreSQLDialect
-        ddl-auto: validate
+        ddl-auto: create
+  liquibase:
+    enabled: false
+
+
 
 server:
   address: 127.0.0.1
@@ -25,5 +29,5 @@ springdoc:
     enabled: true
     path: /swagger-ui
     disable-swagger-default-url: true
-  packages-to-scan: com.example.fitness.tracker.controller
+  packages-to-scan: com.example.hotels.controller
 
