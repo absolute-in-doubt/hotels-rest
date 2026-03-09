@@ -14,6 +14,7 @@ import java.util.List;
 @Builder
 @Getter
 @Setter
+@ToString
 public class Amenity {
     @Id
     @SequenceGenerator(
@@ -22,8 +23,9 @@ public class Amenity {
             allocationSize = 50
     )
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "amenity_sequence")
-    @Column(name="id", unique = true)
+    @Column(name="id")
     private Long id;
     @JsonValue
+    @Column(name="name", unique = true)
     private String name;
 }

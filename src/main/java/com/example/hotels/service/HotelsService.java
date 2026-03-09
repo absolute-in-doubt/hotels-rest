@@ -28,6 +28,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import static com.example.hotels.util.Constants.*;
 
@@ -100,6 +101,8 @@ public class HotelsService {
 
         amenities = amenities.stream().map(amenitiesService::saveAmenity).toList();
 
+        log.debug("{} saved amenities: [\n{}]", Thread.currentThread().getName(), amenities.
+                stream().map(Amenity::toString).collect(Collectors.joining("\n")) );
         hotel.setAmenities(amenities);
     }
 

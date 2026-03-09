@@ -14,10 +14,6 @@
         <appender-ref ref="CONSOLE"/>
     </logger>
 
-    <logger name="com.example.hotels.service.impl.AuthServiceImpl" level="TRACE" additivity="false">
-        <appender-ref ref="CONSOLE"/>
-    </logger>
-
     <logger name="org.springframework.core.env" level="TRACE"/>
     <logger name="org.springframework.boot.context.properties" level="TRACE"/>
     <logger name="org.springframework.security" level="DEBUG"/>
