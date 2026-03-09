@@ -11,8 +11,5 @@ import java.util.Optional;
 @Repository
 public interface AmenitiesRepository extends JpaRepository<Amenity, Long>{
 
-    @Query("SELECT a.name, COUNT(h) FROM Amenity a JOIN a.hotels h GROUP BY a.name")
-    List<Object[]> getHistogram();
-
     Optional<Amenity> findByName(String name);
 }

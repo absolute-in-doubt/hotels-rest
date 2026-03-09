@@ -6,10 +6,14 @@ import com.example.hotels.entity.ArrivalTime;
 import com.example.hotels.entity.Contact;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.persistence.*;
-import lombok.ToString;
+import lombok.*;
 
 import java.util.List;
 
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @JsonPropertyOrder(value = {"id", "name", "description", "brand", "address", "contacts", "arrivalTime", "amenities"})
 public class HotelDto {
     private Long id;

@@ -66,9 +66,7 @@ public class HotelsService {
 
 
     public Map<String, Long> getHistogram(HistogramParameter parameter) {
-        return parameter == HistogramParameter.AMENITIES
-                ? amenitiesService.getHistogram()
-                : hotelsHistogramRepository.getHistogram(parameter);
+        return hotelsHistogramRepository.getHistogram(parameter);
     }
 
     /*

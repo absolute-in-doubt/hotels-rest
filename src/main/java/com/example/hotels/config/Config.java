@@ -1,4 +1,4 @@
-package com.example.hotels.controller.config;
+package com.example.hotels.config;
 
 
 import com.fasterxml.jackson.core.util.DefaultIndenter;

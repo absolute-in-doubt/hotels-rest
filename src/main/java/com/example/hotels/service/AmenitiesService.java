@@ -27,13 +27,13 @@ public class AmenitiesService {
 
     private final AmenitiesRepository amenitiesRepository;
 
-    public Map<String, Long> getHistogram(){
-        return amenitiesRepository.getHistogram().stream()
-                .collect(Collectors.toMap(
-                        row -> (String) row[0],
-                        row -> (Long) row[1]
-                ));
-    }
+//    public Map<String, Long> getHistogram(){
+//        return amenitiesRepository.getHistogram().stream()
+//                .collect(Collectors.toMap(
+//                        row -> (String) row[0],
+//                        row -> (Long) row[1]
+//                ));
+//    }
 
     /*
     No @Transactional, as it only works as a part of the outer transaction for now.

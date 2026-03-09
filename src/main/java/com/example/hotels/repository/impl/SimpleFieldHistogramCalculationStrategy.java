@@ -2,39 +2,34 @@ package com.example.hotels.repository.impl;
 
 import com.example.hotels.entity.Hotel;
 import com.example.hotels.enums.HistogramParameter;
-import com.example.hotels.repository.HotelsHistogramRepository;
+import com.example.hotels.repository.HistogramCalculationStrategy;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.Root;
-import org.springframework.stereotype.Repository;
 
 import java.util.Map;
 import java.util.stream.Collectors;
 
-@Repository
-public class HotelHistogramRepository implements HotelsHistogramRepository {
+public class SimpleFieldHistogramCalculationStrategy implements HistogramCalculationStrategy {
+    private final HistogramParameter histogramField;
 
-    @PersistenceContext
-    private EntityManager em;
+    public SimpleFieldHistogramCalculationStrategy(HistogramParameter histogramField) {
+        this.histogramField = histogramField;
+    }
 
-    public Map<String, Long> getHistogram(HistogramParameter parameter) {
+    @Override
+    public Map<String, Long> calculate(EntityManager em) {
         CriteriaBuilder cb = em.getCriteriaBuilder();
         CriteriaQuery<Object[]> query = cb.createQuery(Object[].class);
         Root<Hotel> root = query.from(Hotel.class);
 
-        Expression<?> groupByField = getFieldExpression(root, parameter);
-
-        query.multiselect(groupByField, cb.count(root))
-                .groupBy(groupByField);
+        Expression<?> field = getFieldExpression(root, histogramField);
+        query.multiselect(field, cb.count(root)).groupBy(field);
 
         return em.createQuery(query).getResultList().stream()
-                .collect(Collectors.toMap(
-                        arr -> String.valueOf(arr[0]),
-                        arr -> (Long) arr[1]
-                ));
+                .collect(Collectors.toMap(arr -> String.valueOf(arr[0]), arr -> (Long) arr[1]));
     }
 
     private static Expression<?> getFieldExpression(Root<Hotel> root, HistogramParameter parameter) {
@@ -45,4 +40,5 @@ public class HotelHistogramRepository implements HotelsHistogramRepository {
             default -> throw new IllegalArgumentException("Invalid field: " + parameter);
         };
     }
+
 }

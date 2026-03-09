@@ -35,7 +35,6 @@ public class HotelTestData {
                 .address(createDefaultAddress())
                 .arrivalTime(createDefaultArrivalTime())
                 .contacts(createDefaultContact())
-                .amenities(createDefaultAmenities())
                 .build();
         return hotel;
     }
@@ -66,16 +65,16 @@ public class HotelTestData {
 
     public static List<Amenity> createDefaultAmenities() {
         return List.of(
-                Amenity.builder().id(1L).name("Free parking").build(),
-                Amenity.builder().id(2L).name("Free WiFi").build(),
-                Amenity.builder().id(3L).name("Non-smoking rooms").build(),
-                Amenity.builder().id(4L).name("Concierge").build(),
-                Amenity.builder().id(5L).name("On-site restaurant").build(),
-                Amenity.builder().id(6L).name("Fitness center").build(),
-                Amenity.builder().id(7L).name("Pet-friendly rooms").build(),
-                Amenity.builder().id(8L).name("Room service").build(),
-                Amenity.builder().id(9L).name("Business center").build(),
-                Amenity.builder().id(10L).name("Meeting rooms").build()
+                Amenity.builder().name("Free parking").build(),
+                Amenity.builder().name("Free WiFi").build(),
+                Amenity.builder().name("Non-smoking rooms").build(),
+                Amenity.builder().name("Concierge").build(),
+                Amenity.builder().name("On-site restaurant").build(),
+                Amenity.builder().name("Fitness center").build(),
+                Amenity.builder().name("Pet-friendly rooms").build(),
+                Amenity.builder().name("Room service").build(),
+                Amenity.builder().name("Business center").build(),
+                Amenity.builder().name("Meeting rooms").build()
         );
     }
 }

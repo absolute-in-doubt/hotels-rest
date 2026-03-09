@@ -26,8 +26,4 @@ public class Amenity {
     private Long id;
     @JsonValue
     private String name;
-
-    @Version
-    @Column(name="version")
-    private int version;
 }

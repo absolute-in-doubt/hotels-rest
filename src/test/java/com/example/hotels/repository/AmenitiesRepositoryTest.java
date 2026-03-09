@@ -44,10 +44,4 @@ class AmenitiesRepositoryTest {
         hotelsRepository.deleteAll();
         HotelTestData.clearHotels();
     }
-
-    @Test
-    void getHistogram() {
-        List<Object[]> result = amenitiesRepository.getHistogram();
-        log.info("Result: {}", result);
-    }
 }
