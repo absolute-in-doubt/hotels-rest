@@ -2,6 +2,7 @@ package com.example.hotels.controller;
 
 import com.example.hotels.controller.model.AddAmenitiesRequestDto;
 import com.example.hotels.controller.model.HotelDto;
+import com.example.hotels.controller.model.HotelFilter;
 import com.example.hotels.controller.model.HotelShortResponseDto;
 import com.example.hotels.enums.HistogramParameter;
 import com.example.hotels.exception.HotelNotFoundException;
@@ -23,11 +24,11 @@ public interface HotelController {
     
     @Operation(summary = "Get all hotels with short information", description = "Returns a list of all hotels with brief details")
     @ApiResponse(responseCode = "200", description = "Successfully retrieved list of hotels")
-    ResponseEntity<List<HotelShortResponseDto>> getHotelsShort();
+    ResponseEntity<List<HotelShortResponseDto>> getHotels();
 
     @Operation(summary = "Search hotels", description = "Search and retrieve hotels with full information")
     @ApiResponse(responseCode = "200", description = "Successfully retrieved list of hotels")
-    ResponseEntity<List<HotelDto>> getHotels();
+    ResponseEntity<List<HotelShortResponseDto>> getHotels(HotelFilter hotelFilter);
 
     @Operation(summary = "Get hotel by ID", description = "Returns detailed information about a specific hotel")
     @ApiResponse(responseCode = "200", description = "Successfully retrieved hotel")

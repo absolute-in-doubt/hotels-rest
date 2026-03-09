@@ -1,16 +1,13 @@
 package com.example.hotels.service;
 
 import com.example.hotels.controller.model.AddAmenitiesRequestDto;
-import com.example.hotels.controller.model.HotelDto;
 import com.example.hotels.controller.model.HotelShortResponseDto;
 import com.example.hotels.entity.*;
 import com.example.hotels.enums.HistogramParameter;
 import com.example.hotels.repository.AmenitiesRepository;
 import com.example.hotels.repository.HotelsRepository;
 import com.example.hotels.service.mapper.HotelMapper;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,7 +16,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
-import java.time.LocalTime;
 import java.util.*;
 import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -33,17 +29,17 @@ import static org.junit.jupiter.api.Assertions.*;
 @Slf4j
 @SpringBootTest
 @ActiveProfiles("test")
-class HotelsServiceTest {
+class HotelsServiceImplTest {
 
     private final ObjectMapper objectMapper;
-    private final HotelsService hotelsService;
+    private final HotelsServiceImpl hotelsService;
     private final HotelsRepository hotelsRepository;
     private final AmenitiesRepository amenitiesRepository;
     private static final int HOTELS_FOR_TESTS = 4;
     private final HotelMapper hotelMapper;
 
     @Autowired
-    HotelsServiceTest(ObjectMapper objectMapper, HotelsService hotelsService, HotelsRepository hotelsRepository, AmenitiesRepository amenitiesRepository, HotelMapper hotelMapper) {
+    HotelsServiceImplTest(ObjectMapper objectMapper, HotelsServiceImpl hotelsService, HotelsRepository hotelsRepository, AmenitiesRepository amenitiesRepository, HotelMapper hotelMapper) {
         this.objectMapper = objectMapper;
         this.hotelsService = hotelsService;
         this.hotelsRepository = hotelsRepository;

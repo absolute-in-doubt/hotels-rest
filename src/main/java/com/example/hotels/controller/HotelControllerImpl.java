@@ -2,12 +2,14 @@ package com.example.hotels.controller;
 
 import com.example.hotels.controller.model.AddAmenitiesRequestDto;
 import com.example.hotels.controller.model.HotelDto;
+import com.example.hotels.controller.model.HotelFilter;
 import com.example.hotels.controller.model.HotelShortResponseDto;
 import com.example.hotels.enums.HistogramParameter;
 import com.example.hotels.exception.HotelNotFoundException;
-import com.example.hotels.service.HotelsService;
-import jakarta.validation.Valid;
+import com.example.hotels.service.HotelService;
+import com.example.hotels.service.HotelsServiceImpl;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -21,16 +23,16 @@ import java.util.Map;
 @RequestMapping("/property-view")
 public class HotelControllerImpl implements HotelController{
 
-    private final HotelsService hotelsService;
+    private final HotelService hotelsService;
 
     @GetMapping("/hotels")
-    public ResponseEntity<List<HotelShortResponseDto>> getHotelsShort(){
+    public ResponseEntity<List<HotelShortResponseDto>> getHotels(){
         return ResponseEntity.ok(hotelsService.getHotelsShort());
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<HotelDto>> getHotels(){
-        return ResponseEntity.ok(hotelsService.getHotels());
+    public ResponseEntity<List<HotelShortResponseDto>> getHotels(@ParameterObject HotelFilter hotelFilter){
+        return ResponseEntity.ok(hotelsService.getHotels(hotelFilter));
     }
 
     @GetMapping("/hotel/{id}")

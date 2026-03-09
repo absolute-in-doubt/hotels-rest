@@ -2,6 +2,7 @@ package com.example.hotels.service;
 
 import com.example.hotels.controller.model.AddAmenitiesRequestDto;
 import com.example.hotels.controller.model.HotelDto;
+import com.example.hotels.controller.model.HotelFilter;
 import com.example.hotels.controller.model.HotelShortResponseDto;
 import com.example.hotels.entity.Amenity;
 import com.example.hotels.entity.Hotel;
@@ -12,6 +13,7 @@ import com.example.hotels.repository.HotelsRepository;
 import com.example.hotels.service.mapper.AddAmenitiesRequestMapper;
 import com.example.hotels.service.mapper.HotelMapper;
 import com.example.hotels.service.mapper.HotelShortResponseMapper;
+import com.example.hotels.util.HotelSpecification;
 import jakarta.persistence.OptimisticLockException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,6 +21,7 @@ import org.hibernate.service.spi.ServiceException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.dao.TransientDataAccessException;
+import org.springframework.data.domain.Sort;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.Recover;
 import org.springframework.retry.annotation.Retryable;
@@ -35,7 +38,7 @@ import static com.example.hotels.util.Constants.*;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class HotelsService {
+public class HotelsServiceImpl implements HotelService{
 
 
     private final AddAmenitiesRequestMapper amenitiesRequestMapper;
@@ -52,10 +55,10 @@ public class HotelsService {
                 .toList();
     }
 
-    public List<HotelDto> getHotels(){
-        List<Hotel> hotels = hotelsRepository.findAll();
+    public List<HotelShortResponseDto> getHotels(HotelFilter hotelFilter){
+        List<Hotel> hotels = hotelsRepository.findAll(HotelSpecification.fromHotelFilter(hotelFilter), Sort.unsorted());
         return hotels.stream()
-                .map(hotelMapper::toDto)
+                .map(hotelShortResponseMapper::toDto)
                 .toList();
     }
 
