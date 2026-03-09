@@ -1,20 +1,14 @@
 spring:
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/fitness_tracker}
-    username: ${SPRING_DATASOURCE_USERNAME:postgres}
-    password: ${SPRING_DATASOURCE_PASSWORD:root}
-    driver-class-name: org.postgresql.Driver
-
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: password
   jpa:
-    hibernate:
-      ddl-auto: create-drop
-      properties:
-        hibernate:
-          connection:
-            isolation: READ_COMMITTED
-          dialect: org.hibernate.dialect.PostgreSQLDialect
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: false
   liquibase:
-    enabled: false
+    enabled: true
 
 
 

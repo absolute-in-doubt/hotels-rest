@@ -1,0 +1,153 @@
+databaseChangeLog:
+- changeSet:
+    id: 1773077670999-1
+    author: absoluteInDoubt (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: amenities_pkey
+            name: id
+            type: BIGINT
+        - column:
+            name: name
+            type: VARCHAR(255)
+        tableName: amenities
+- changeSet:
+    id: 1773077670999-2
+    author: absoluteInDoubt (generated)
+    changes:
+    - addUniqueConstraint:
+        columnNames: name
+        constraintName: amenities_name_key
+        tableName: amenities
+- changeSet:
+    id: 1773077670999-3
+    author: absoluteInDoubt (generated)
+    changes:
+    - createSequence:
+        cacheSize: 1
+        cycle: false
+        dataType: bigint
+        incrementBy: 50
+        maxValue: 9223372036854775807
+        minValue: 1
+        sequenceName: amenity_sequence
+        startValue: 1
+- changeSet:
+    id: 1773077670999-4
+    author: absoluteInDoubt (generated)
+    changes:
+    - createSequence:
+        cacheSize: 1
+        cycle: false
+        dataType: bigint
+        incrementBy: 50
+        maxValue: 9223372036854775807
+        minValue: 1
+        sequenceName: hotels_sequence
+        startValue: 1
+- changeSet:
+    id: 1773077670999-5
+    author: absoluteInDoubt (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            name: check_in
+            type: time(6) WITHOUT TIME ZONE
+        - column:
+            name: check_out
+            type: time(6) WITHOUT TIME ZONE
+        - column:
+            name: house_number
+            type: INTEGER
+        - column:
+            name: version
+            type: INTEGER
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: hotels_pkey
+            name: id
+            type: BIGINT
+        - column:
+            name: brand
+            type: VARCHAR(255)
+        - column:
+            name: city
+            type: VARCHAR(255)
+        - column:
+            name: contact_email
+            type: VARCHAR(255)
+        - column:
+            name: contact_phone
+            type: VARCHAR(255)
+        - column:
+            name: country
+            type: VARCHAR(255)
+        - column:
+            name: description
+            type: VARCHAR(255)
+        - column:
+            name: name
+            type: VARCHAR(255)
+        - column:
+            name: post_code
+            type: VARCHAR(255)
+        - column:
+            name: street
+            type: VARCHAR(255)
+        tableName: hotels
+- changeSet:
+    id: 1773077670999-6
+    author: absoluteInDoubt (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+            name: amenity_id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: hotel_id
+            type: BIGINT
+        tableName: hotels_amenities
+- changeSet:
+    id: 1773077670999-7
+    author: absoluteInDoubt (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: amenity_id
+        baseTableName: hotels_amenities
+        constraintName: fkfpq8e3bn6etqremj5n7vvgbtq
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: id
+        referencedTableName: amenities
+        validate: true
+- changeSet:
+    id: 1773077670999-8
+    author: absoluteInDoubt (generated)
+    changes:
+    - addForeignKeyConstraint:
+        baseColumnNames: hotel_id
+        baseTableName: hotels_amenities
+        constraintName: fkkjp93s5ohwdfd05rewjxn4n59
+        deferrable: false
+        initiallyDeferred: false
+        onDelete: NO ACTION
+        onUpdate: NO ACTION
+        referencedColumnNames: id
+        referencedTableName: hotels
+        validate: true
+
