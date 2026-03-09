@@ -13,6 +13,7 @@ import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.hibernate.service.spi.ServiceException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -81,5 +82,5 @@ public interface HotelController {
             )
         }
     )
-    ResponseEntity<Map<String, Long>> getHistogram(@Parameter(description = "Histogram parameter", example = "city") HistogramParameter param);
+    ResponseEntity<Map<String, Long>> getHistogram(@Parameter(description = "Histogram parameter", example = "city") HistogramParameter param) throws ServiceException;
 }

@@ -9,6 +9,7 @@ import com.example.hotels.exception.HotelNotFoundException;
 import com.example.hotels.service.HotelService;
 import com.example.hotels.service.HotelsServiceImpl;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.service.spi.ServiceException;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -52,7 +53,7 @@ public class HotelControllerImpl implements HotelController{
     }
 
     @GetMapping("/histogram/{param}")
-    public ResponseEntity<Map<String, Long>> getHistogram(@PathVariable("param") HistogramParameter param) {
+    public ResponseEntity<Map<String, Long>> getHistogram(@PathVariable("param") HistogramParameter param) throws ServiceException {
         return ResponseEntity.ok(hotelsService.getHistogram(param));
     }
 }
