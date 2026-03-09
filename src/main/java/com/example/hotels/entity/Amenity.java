@@ -22,7 +22,7 @@ public class Amenity {
             allocationSize = 50
     )
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "amenity_sequence")
-    @Column(name="id")
+    @Column(name="id", unique = true)
     private Long id;
     @JsonValue
     private String name;

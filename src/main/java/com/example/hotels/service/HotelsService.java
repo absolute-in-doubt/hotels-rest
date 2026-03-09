@@ -7,7 +7,6 @@ import com.example.hotels.entity.Amenity;
 import com.example.hotels.entity.Hotel;
 import com.example.hotels.enums.HistogramParameter;
 import com.example.hotels.exception.HotelNotFoundException;
-import com.example.hotels.repository.AmenitiesRepository;
 import com.example.hotels.repository.HotelsHistogramRepository;
 import com.example.hotels.repository.HotelsRepository;
 import com.example.hotels.service.mapper.AddAmenitiesRequestMapper;
@@ -29,15 +28,13 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
+
+import static com.example.hotels.util.Constants.*;
 
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class HotelsService {
-
-    private static final int AMENITIES_SAVE_MAX_ATTEMPTS = 3;
-    private static final int AMENITIES_SAVE_BACKOFF_MILLIS = 100;
 
 
     private final AddAmenitiesRequestMapper amenitiesRequestMapper;
@@ -63,7 +60,7 @@ public class HotelsService {
 
     public HotelDto getHotel(Long id) throws HotelNotFoundException {
         Optional<Hotel> hotelOpt = hotelsRepository.findById(id);
-        Hotel hotel = hotelOpt.orElseThrow(() -> new HotelNotFoundException("Couldn't find a hotel with id " + id));
+        Hotel hotel = hotelOpt.orElseThrow(() -> new HotelNotFoundException(HOTEL_NOT_FOUND_ERROR_MESSAGE + id));
         return hotelMapper.toDto(hotel);
     }
 
@@ -84,29 +81,34 @@ public class HotelsService {
     }
 
 
+    /*
+     - if amenitySave fails we get ServiceException - rollback transaction without retries.
+     - If the hotel gets deleted after we've read it inside of the transaction - we get DataIntegrityViolationException - rollback without retries,
+     - if hotel gets altered mid transaction - it's version gets changed -> OptimisticLockException -> rollback with retries
+     */
     @Transactional( rollbackFor = {DataIntegrityViolationException.class, OptimisticLockingFailureException.class})
     @Retryable(
-            noRetryFor = {DataIntegrityViolationException.class}, //in case Hotel gets deleted (or updated) mid-operation // or amenity gets deleted
-            notRecoverable = {DataIntegrityViolationException.class},
-            retryFor = {OptimisticLockException.class},
+            noRetryFor = {ServiceException.class, DataIntegrityViolationException.class}, //in case Hotel gets deleted (or updated) mid-operation // or amenity gets deleted
+            notRecoverable = {ServiceException.class, DataIntegrityViolationException.class},
+            retryFor = {OptimisticLockException.class, TransientDataAccessException.class},
             maxAttempts = AMENITIES_SAVE_MAX_ATTEMPTS,
             backoff = @Backoff(delay = AMENITIES_SAVE_BACKOFF_MILLIS)
     )
     public void addAmenities(Long hotelId, AddAmenitiesRequestDto request) throws HotelNotFoundException {
         Optional<Hotel> hotelOpt = hotelsRepository.findById(hotelId);
-        Hotel hotel = hotelOpt.orElseThrow(() -> new HotelNotFoundException("Couldn't find a hotel with id " + hotelId));
+        Hotel hotel = hotelOpt.orElseThrow(() -> new HotelNotFoundException(HOTEL_NOT_FOUND_ERROR_MESSAGE + hotelId));
 
         List<Amenity> amenities = amenitiesRequestMapper.toEntityList(request);
 
-        amenities.forEach(amenitiesService::saveAmenity);
+        amenities = amenities.stream().map(amenitiesService::saveAmenity).toList();
 
         hotel.setAmenities(amenities);
     }
 
     @Recover
     public void recoverAdd(Throwable e,AddAmenitiesRequestDto request) {
-        log.error("Failed to add amenities after retries", e);
-        throw new ServiceException("Unable to add amenities");
+        log.debug(FAILED_TO_SAVE_AMENITIES_OPTIMISTICALLY_LOG, Thread.currentThread().getName(), e);
+        throw new ServiceException(FAILED_TO_SAVE_AMENITIES_OPTIMISTICALLY_ERROR_MESSAGE);
     }
 
         /*

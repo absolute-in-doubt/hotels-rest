@@ -40,8 +40,8 @@ public class Hotel {
     @ManyToMany
     @JoinTable(
             name = "hotels_amenities",
-            joinColumns = @JoinColumn(name = "amenity_id"),
-            inverseJoinColumns = @JoinColumn(name = "hotel_id")
+            joinColumns = @JoinColumn(name = "hotel_id"),
+            inverseJoinColumns = @JoinColumn(name = "amenity_id")
     )
     @ToString.Exclude
     private List<Amenity> amenities;
