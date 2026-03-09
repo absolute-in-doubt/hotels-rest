@@ -39,12 +39,12 @@ public class HotelControllerImpl implements HotelController{
     }
 
     @PostMapping("/hotels")
-    public ResponseEntity<HotelShortResponseDto> saveHotel(@Valid @RequestBody HotelDto hotelDto){
+    public ResponseEntity<HotelShortResponseDto> saveHotel(HotelDto hotelDto){
         return ResponseEntity.ok(hotelsService.createHotel(hotelDto));
     }
 
     @PostMapping("/hotels/{id}/amenities")
-    public ResponseEntity<Void> addAmenities(@PathVariable("id") Long userId, @Valid @RequestBody AddAmenitiesRequestDto request) throws HotelNotFoundException {
+    public ResponseEntity<Void> addAmenities(@PathVariable("id") Long userId, AddAmenitiesRequestDto request) throws HotelNotFoundException {
         hotelsService.addAmenities(userId, request);
         return ResponseEntity.accepted().build();
     }

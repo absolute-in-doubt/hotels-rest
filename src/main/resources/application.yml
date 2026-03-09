@@ -6,12 +6,13 @@ spring:
     driver-class-name: org.postgresql.Driver
 
   jpa:
-    properties:
-      hibernate:
-        connection:
-          isolation: READ_COMMITTED
-        dialect: org.hibernate.dialect.PostgreSQLDialect
-        ddl-auto: create
+    hibernate:
+      ddl-auto: create-drop
+      properties:
+        hibernate:
+          connection:
+            isolation: READ_COMMITTED
+          dialect: org.hibernate.dialect.PostgreSQLDialect
   liquibase:
     enabled: false
 
